@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Three.js Periodic Table Example</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <style>
+        html, body {
+            height: 100%;
+        }
+        body {
+            background-color: #3F292B; /* Dark mahogany */
+            margin: 0;
+            font-family: "Libre Baskerville", Georgia, serif; /* More bookish font */
+            overflow: hidden;
+        }
+        a {
+            color: #D4AF37; /* Gold/brass accent */
+        }
+        #menu {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+        }
+        .element {
+            width: 160px;     /* Increased from 120px */
+            height: 200px;    /* Increased from 160px */
+            box-shadow: 0px 0px 12px rgba(212, 175, 55, 0.4); /* Brass glow */
+            border: 1px solid rgba(232, 220, 208, 0.25); /* Antique paper */
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: rgba(92, 64, 51, 0.9) !important; /* Vintage brown */
+            position: relative;
+        }
+        .element:hover {
+            box-shadow: 0px 0px 15px rgba(212, 175, 55, 0.75); /* Brighter brass glow */
+            border: 1px solid rgba(212, 175, 55, 0.75); /* Gold border */
+        }
+        .element .number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 12px;
+            color: rgba(232, 220, 208, 0.75); /* Antique paper */
+        }
+        .element .symbol {
+            position: absolute;
+            top: 40px;
+            left: 0px;
+            right: 0px;
+            font-size: 60px;
+            font-weight: bold;
+            color: rgba(232, 220, 208, 0.75); /* Antique paper */
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.6); /* Soft gold glow */
+        }
+        .element .details {
+            position: absolute;
+            bottom: 5px;
+            left: 0px;
+            right: 0px;
+            font-size: 12px;
+            color: rgba(232, 220, 208, 0.8); /* Brighter antique paper */
+        }
+    
+        .element .gallery {
+            position: absolute;
+            top: 10px;
+            left: 0px;
+            right: 0px;            
+        }
+    
+        .tooltip {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(63, 41, 43, 0.9); /* Dark mahogany */
+            color: #E8DCD0; /* Antique paper */
+            padding: 10px;
+            border-radius: 5px;
+            width: 200px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 100;
+            text-align: center;
+            box-shadow: 0px 0px 10px rgba(212, 175, 55, 0.4); /* Brass glow */
+            border: 1px solid rgba(212, 175, 55, 0.4); /* Gold border */
+            font-size: 14px;
+        }
+    
+        button {
+            color: rgba(232, 220, 208, 0.9); /* Antique paper */
+            background: rgba(92, 64, 51, 0.7); /* Vintage brown */
+            outline: 1px solid rgba(212, 175, 55, 0.5); /* Gold outline */
+            border: 0px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-family: "Libre Baskerville", Georgia, serif;
+            margin: 0 5px;
+        }
+        button:hover {
+            background-color: rgba(92, 64, 51, 0.9); /* Darker vintage brown */
+            box-shadow: 0px 0px 10px rgba(212, 175, 55, 0.5); /* Gold glow */
+        }
+        button:active {
+            color: #E8DCD0; /* Brighter antique paper */
+            background-color: rgba(63, 41, 43, 0.9); /* Dark mahogany */
+        }
+    </style>
+</head>
+<body>
+
+
+
+
+<!-- THREE core -->
+<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+
+<!-- examples add-ons (non-module) -->
+<script src="https://unpkg.com/three@0.128.0/examples/js/renderers/CSS3DRenderer.js"></script>
+<script src="https://unpkg.com/three@0.128.0/examples/js/controls/TrackballControls.js"></script>
+
+<!-- tween as a global (TWEEN) -->
+<script src="https://unpkg.com/@tweenjs/tween.js@18.6.4/dist/tween.umd.js"></script>
+
+
+
+<div id="container"></div>
+
+<div id="menu">
+    <button id="table">TABLE</button>
+    <button id="sphere">SPHERE</button>
+    <button id="helix">HELIX</button>
+    <button id="grid">GRID</button>
+    <button id="back">BACK</button>
+    <button id="mainmenu">MAIN MENU</button>
+</div>
+
+<script src="./main9.js"></script>
+</body>
+</html>
