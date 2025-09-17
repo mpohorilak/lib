@@ -3,12 +3,6 @@ let isLandingScreen = true;
 let fictionMode = true; // Default mode is fiction
 let currentView = 'table'; // Track current view
 
-// Enhanced panning variables
-let isPanning = false;
-let startX = 0;
-let startY = 0;
-let panOffset = { x: 0, y: 0 };
-
 // Original fiction table
 let fictionTable = [
   "A", "A", " ", 1, 1, "bookcovers/A_TheDivineComedy.jpg",
@@ -205,8 +199,16 @@ function initObjects() {
 function initControls() {
   controls = new THREE.TrackballControls(camera, renderer.domElement);
   
-  // Enhanced control settings
-  controls.rotateSpeed = 0.5;
+  // IMPORTANT: Remap mouse buttons to make left-click pan
+  // THREE.MOUSE = { LEFT: 0, MIDDLE: 1, RIGHT: 2 }
+  controls.mouseButtons = {
+    LEFT: THREE.MOUSE.PAN,      // Left click = Pan
+    MIDDLE: THREE.MOUSE.ZOOM,    // Middle click = Zoom
+    RIGHT: THREE.MOUSE.ROTATE    // Right click = Rotate
+  };
+  
+  // Control settings
+  controls.rotateSpeed = 1.0;
   controls.zoomSpeed = 1.2;
   controls.panSpeed = 0.8;
   
@@ -226,103 +228,6 @@ function initControls() {
   }
   
   controls.addEventListener('change', render);
-  
-  // Add custom pan handling for left-click drag
-  setupEnhancedPanning();
-}
-
-function setupEnhancedPanning() {
-  const domElement = renderer.domElement;
-  
-  // Mouse events
-  domElement.addEventListener('mousedown', onMouseDown, false);
-  domElement.addEventListener('mousemove', onMouseMove, false);
-  domElement.addEventListener('mouseup', onMouseUp, false);
-  domElement.addEventListener('mouseleave', onMouseUp, false);
-  
-  // Touch events for mobile support
-  domElement.addEventListener('touchstart', onTouchStart, false);
-  domElement.addEventListener('touchmove', onTouchMove, false);
-  domElement.addEventListener('touchend', onTouchEnd, false);
-}
-
-function onMouseDown(event) {
-  if (event.button === 0) { // Left click only
-    isPanning = true;
-    startX = event.clientX;
-    startY = event.clientY;
-    
-    // Store current pan offset
-    panOffset.x = controls.target.x;
-    panOffset.y = controls.target.y;
-    
-    // Prevent default to avoid text selection
-    event.preventDefault();
-  }
-}
-
-function onMouseMove(event) {
-  if (!isPanning) return;
-  
-  const deltaX = event.clientX - startX;
-  const deltaY = event.clientY - startY;
-  
-  // Calculate pan speed based on camera distance
-  const distance = camera.position.z;
-  const panSpeed = distance * 0.001;
-  
-  // Update camera and controls target
-  const newX = panOffset.x - deltaX * panSpeed;
-  const newY = panOffset.y + deltaY * panSpeed;
-  
-  camera.position.x = newX;
-  camera.position.y = newY;
-  
-  controls.target.x = newX;
-  controls.target.y = newY;
-  
-  controls.update();
-}
-
-function onMouseUp(event) {
-  isPanning = false;
-}
-
-// Touch event handlers for mobile support
-function onTouchStart(event) {
-  if (event.touches.length === 1) {
-    isPanning = true;
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
-    panOffset.x = controls.target.x;
-    panOffset.y = controls.target.y;
-    event.preventDefault();
-  }
-}
-
-function onTouchMove(event) {
-  if (!isPanning || event.touches.length !== 1) return;
-  
-  const deltaX = event.touches[0].clientX - startX;
-  const deltaY = event.touches[0].clientY - startY;
-  
-  const distance = camera.position.z;
-  const panSpeed = distance * 0.001;
-  
-  const newX = panOffset.x - deltaX * panSpeed;
-  const newY = panOffset.y + deltaY * panSpeed;
-  
-  camera.position.x = newX;
-  camera.position.y = newY;
-  
-  controls.target.x = newX;
-  controls.target.y = newY;
-  
-  controls.update();
-}
-
-function onTouchEnd(event) {
-  isPanning = false;
 }
 
 function addClickListeners() {
@@ -477,11 +382,8 @@ function htmlElement(table, i) {
   element.appendChild(details);
 
   element.addEventListener("pointerdown", function(event) {
-    // Only trigger on direct click, not during panning
-    if (!isPanning) {
-      console.log("CLICKED.");
-      elementClickHandler(i);
-    }
+    console.log("CLICKED.");
+    elementClickHandler(i);
   });
   
   return element;
@@ -888,3 +790,4 @@ function animate() {
   controls.update();
   render();
 }
+
